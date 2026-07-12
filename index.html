@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaveTrack Save Small Small</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ===================== AUTH VIEW ===================== -->
+  <section id="view-auth" class="view active">
+    <div class="auth-wrap">
+      <div class="pot-stage">
+        <svg class="pot-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <clipPath id="potClip">
+              <path d="M55 70 Q100 55 145 70 L138 165 Q100 180 62 165 Z"/>
+            </clipPath>
+            <linearGradient id="waveGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3FE8C4"/>
+              <stop offset="100%" stop-color="#2FD7B5"/>
+            </linearGradient>
+          </defs>
+          <path class="pot-body" d="M55 70 Q100 55 145 70 L138 165 Q100 180 62 165 Z"/>
+          <g clip-path="url(#potClip)">
+            <rect id="waveFill" x="40" y="120" width="130" height="80" fill="url(#waveGrad)"/>
+            <path id="waveA" d="M40 125 Q60 118 80 125 T120 125 T160 125 V210 H40 Z" fill="#39DDBA" opacity="0.85"/>
+          </g>
+          <ellipse class="pot-rim" cx="100" cy="70" rx="46" ry="12"/>
+          <rect class="pot-slot" x="88" y="60" width="24" height="6" rx="3"/>
+          <circle class="coin" cx="100" cy="30" r="9"/>
+        </svg>
+      </div>
+
+      <h1 class="brand">SaveTrack</h1>
+      <p class="tagline">Save small small, win big.</p>
+
+      <div class="card auth-card">
+        <div class="tabs">
+          <button class="tab active" data-tab="signin">Sign in</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="form-signin" class="tab-panel active">
+          <label>Email or Phone</label>
+          <input type="text" id="signin-id" placeholder="you@example.com" required>
+          <button type="submit" class="btn-primary">Sign in</button>
+          <p class="hint">New here? Tap <strong>Register</strong> above — takes 10 seconds.</p>
+        </form>
+
+        <form id="form-register" class="tab-panel">
+          <label>Name</label>
+          <input type="text" id="reg-name" placeholder="What should we call you?" required>
+          <label>Email or Phone</label>
+          <input type="text" id="reg-id" placeholder="you@example.com" required>
+          <button type="submit" class="btn-primary">Create account</button>
+        </form>
+      </div>
+
+      <p class="disclaimer">Demo savings tracker. Your data stays on this device. no real money moves.</p>
+    </div>
+  </section>
+
+  <!-- ===================== HOME VIEW ===================== -->
+  <section id="view-home" class="view">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="home-greeting">Welcome back</p>
+        <h2 class="page-title" id="home-name">Friend</h2>
+      </div>
+      <button class="icon-btn" data-nav="me" aria-label="Profile">☰</button>
+    </header>
+
+    <div class="card hero-pot-card">
+      <svg class="pot-svg small" viewBox="0 0 200 200" aria-hidden="true">
+        <path class="pot-body" d="M55 70 Q100 55 145 70 L138 165 Q100 180 62 165 Z"/>
+        <g clip-path="url(#potClip)">
+          <rect id="waveFillHome" x="40" y="200" width="130" height="80" fill="url(#waveGrad)"/>
+        </g>
+        <ellipse class="pot-rim" cx="100" cy="70" rx="46" ry="12"/>
+        <rect class="pot-slot" x="88" y="60" width="24" height="6" rx="3"/>
+      </svg>
+      <p class="stat-amount mono" id="home-total">₦0</p>
+      <p class="stat-label">saved across all goals</p>
+      <div class="mini-stats">
+        <div><span class="mono" id="home-streak">0</span><small>day streak</small></div>
+        <div><span class="mono" id="home-goals-count">0</span><small>active goals</small></div>
+        <div><span class="mono" id="home-done-count">0</span><small>completed</small></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>Your goals</h3>
+      <button class="link-btn" data-nav="goals">See all</button>
+    </div>
+    <div id="home-goals-preview" class="goal-list"></div>
+
+    <button class="btn-primary fab-inline" id="btn-new-goal-home">+ New savings goal</button>
+  </section>
+
+  <!-- ===================== GOALS VIEW ===================== -->
+  <section id="view-goals" class="view">
+    <header class="topbar">
+      <h2 class="page-title">Your goals</h2>
+      <button class="icon-btn" id="btn-new-goal-top" aria-label="Add goal">+</button>
+    </header>
+    <div id="goals-list" class="goal-list"></div>
+    <p id="goals-empty" class="empty-state" hidden>No goals yet. Start one — even ₦500 counts.</p>
+  </section>
+
+  <!-- ===================== SQUAD VIEW ===================== -->
+  <section id="view-squad" class="view">
+    <header class="topbar">
+      <h2 class="page-title">Squad</h2>
+    </header>
+    <p class="section-sub">Save alongside people you know. Friendly competition, no commissions, no catch.</p>
+
+    <div class="card invite-card">
+      <p class="invite-label">Your invite link</p>
+      <div class="invite-row">
+        <input type="text" id="invite-link" readonly>
+        <button class="btn-ghost" id="btn-copy-invite">Copy</button>
+      </div>
+    </div>
+
+    <h3 class="leader-title">Leaderboard this month</h3>
+    <div id="squad-list" class="squad-list"></div>
+  </section>
+
+  <!-- ===================== ME VIEW ===================== -->
+  <section id="view-me" class="view">
+    <header class="topbar">
+      <h2 class="page-title">Me</h2>
+    </header>
+
+    <div class="card profile-card">
+      <div class="avatar" id="me-avatar">?</div>
+      <div>
+        <p class="profile-name" id="me-name">—</p>
+        <p class="profile-sub" id="me-contact">—</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="form-title">Edit profile</h3>
+      <label>Name</label>
+      <input type="text" id="edit-name">
+      <label>Email or Phone</label>
+      <input type="text" id="edit-contact">
+      <button class="btn-primary" id="btn-save-profile">Save changes</button>
+      <p class="save-msg" id="save-msg"></p>
+    </div>
+
+    <div class="card danger-card">
+      <h3 class="form-title">Reset demo data</h3>
+      <p class="section-sub">Clears everything stored on this device and signs you out.</p>
+      <button class="btn-danger" id="btn-reset">Reset everything</button>
+    </div>
+
+    <button class="btn-ghost full" id="btn-logout">Log out</button>
+    <p class="disclaimer">SaveTrack is a personal project by alexander solomon, a demo savings tracker, not a real financial service.</p>
+  </section>
+
+  <!-- ===================== BOTTOM NAV ===================== -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-nav="home"><span class="nav-ic">⌂</span>Home</button>
+    <button class="nav-btn" data-nav="goals"><span class="nav-ic">◎</span>Goals</button>
+    <button class="nav-btn" data-nav="squad"><span class="nav-ic">◈</span>Squad</button>
+    <button class="nav-btn" data-nav="me"><span class="nav-ic">☺</span>Me</button>
+  </nav>
+
+</div>
+
+<!-- ===================== NEW GOAL MODAL ===================== -->
+<div class="modal-overlay" id="modal-goal">
+  <div class="modal">
+    <h3>New savings goal</h3>
+    <label>What are you saving for?</label>
+    <input type="text" id="goal-name" placeholder="e.g. New laptop">
+    <label>Target amount (₦)</label>
+    <input type="number" id="goal-target" placeholder="50000" min="1">
+    <label>Duration (days)</label>
+    <input type="number" id="goal-duration" placeholder="30" min="1">
+    <div class="modal-actions">
+      <button class="btn-ghost" id="goal-cancel">Cancel</button>
+      <button class="btn-primary" id="goal-create">Create goal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADD MONEY MODAL ===================== -->
+<div class="modal-overlay" id="modal-deposit">
+  <div class="modal">
+    <h3 id="deposit-title">Add money</h3>
+    <label>Amount (₦)</label>
+    <input type="number" id="deposit-amount" placeholder="1000" min="1">
+    <div class="modal-actions">
+      <button class="btn-ghost" id="deposit-cancel">Cancel</button>
+      <button class="btn-primary" id="deposit-confirm">Add</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
